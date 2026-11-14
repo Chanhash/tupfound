@@ -1,7 +1,11 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
-import { StatCardSkeleton, JourneySkeleton } from "../components/Skeleton";
+import { useCallback, useEffect, useState } from "react";
+import { StatCardSkeleton, JourneySkeleton, ChartSkeleton, ReviewListSkeleton, TableSkeleton, CategorySkeleton } from "../components/Skeleton";
+import ByCategory from "../components/admin/ByCategory";
 import AdminSidebar from "../components/admin/AdminSidebar";
+import WeeklyChart from "../components/admin/WeeklyChart";
+import ReportsToReview from "../components/admin/ReportsToReview";
+import RetrievalRequests from "../components/admin/RetrievalRequests";
 import Odometer from "../components/Odometer";
 import { api } from "../lib/api";
 import type { AdminStats } from "../types";
@@ -17,6 +21,11 @@ export default function AdminDashboard() {
             .then((data) => { if (!cancelled) setStats(data); })
             .catch((e: Error) => { if (!cancelled) setError(e.message); });
         return () => { cancelled = true; };
+    }, []);
+
+    // Re-fetch counts after a report is approved/rejected (keeps the current numbers on screen meanwhile).
+    const refreshStats = useCallback(() => {
+        api<AdminStats>("/admin/stats").then(setStats).catch(() => {});
     }, []);
 
     const isLoading = stats === null && error === null;
@@ -152,7 +161,7 @@ export default function AdminDashboard() {
                                 <div className="flex flex-col items-center justify-center border-2 w-55 h-60 rounded-2xl border-[#E2DBC4] border-dashed">
                                     <Egg className="w-20 h-20" stage="registered"/>
                                     <p className="font-extrabold">2 · Registered</p>
-                                    {stats ? <Odometer className="font-extrabold text-5xl" value={stats.lost + stats.found} /> : "–"}
+                                    {stats ? <Odometer className="font-extrabold text-5xl" value={stats.registered} /> : "–"}
                                     <p className="text-sm text-[#5B5A4A]">Logged as lost or found</p>
                                 </div>
                                 <div className="flex flex-col items-center justify-center border-2 w-55 h-60 rounded-2xl border-[#E2DBC4] border-dashed">
@@ -182,20 +191,22 @@ export default function AdminDashboard() {
 
                 {/* This week chart */}
                 <div className="col-span-6 bg-[#FFFDF6] border-3 border-xl rounded-3xl mx-4 shadow-[4px_4px_0px_#000000]">
-
+                    { isLoading ? <ChartSkeleton /> : <WeeklyChart /> }
                 </div>
 
                 {/* Reports to review */}
                 <div className="col-span-6 bg-[#FFFDF6] border-3 border-xl rounded-3xl mx-4 shadow-[4px_4px_0px_#000000]">
-
+                    { isLoading ? <ReviewListSkeleton /> : <ReportsToReview onReviewed={refreshStats} />}
                 </div>
 
                 {/* Retrieval requests */}
                 <div className="col-span-8 bg-[#FFFDF6] border-2 rounded-3xl mx-4 shadow-[4px_4px_0px_#000000]">
+                    { isLoading ? <TableSkeleton /> : <RetrievalRequests /> }
                 </div>
 
                 {/* By category */}
                 <div className="col-span-4 bg-[#FFFDF6] border-2 rounded-3xl mx-4 shadow-[4px_4px_0px_#000000]">
+                    { isLoading ? <CategorySkeleton /> : <ByCategory /> }
                 </div>
 
             </div>
