@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { api } from "../lib/api";
-import type { User } from "../types";
+import type { RegisterInput, User } from "../types";
 
 type RegisterResult = { user: User | null; confirmEmail: boolean };
 
@@ -8,7 +8,7 @@ type AuthContextValue = {
     user: User | null;
     loading: boolean;
     login: (email: string, password: string) => Promise<User>;
-    register: (email: string, password: string) => Promise<RegisterResult>;
+    register: (input: RegisterInput) => Promise<RegisterResult>;
     logout: () => Promise<void>;
 };
 
@@ -31,8 +31,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return data.user;
     }, []);
 
-    const register = useCallback(async (email: string, password: string) => {
-        const data = await api<RegisterResult>("/auth/register", { method: "POST", body: { email, password } });
+    const register = useCallback(async (input: RegisterInput) => {
+        const data = await api<RegisterResult>("/auth/register", { method: "POST", body: input });
         if (data.user) setUser(data.user);
         return data;
     }, []);

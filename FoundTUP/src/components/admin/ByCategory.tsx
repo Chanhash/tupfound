@@ -30,7 +30,7 @@ export default function ByCategory() {
                 {sorted.map((c, i) => {
                     const width = `${(c.count / max) * 100}%`;
                     return (
-                        <li key={c.name} className="flex flex-col gap-1.5">
+                        <motion.li initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} key={c.name} className="flex flex-col gap-1.5">
                             <div className="flex justify-between font-extrabold">
                                 <span>{c.name}</span>
                                 <span className="text-[#3A3B30] tabular-nums">{c.count}</span>
@@ -50,7 +50,7 @@ export default function ByCategory() {
                                     transition={{ duration: 0.9, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                                 />
                             </div>
-                        </li>
+                        </motion.li>
                     );
                 })}
             </ul>

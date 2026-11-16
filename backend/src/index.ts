@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.js";
 import adminRouter from "./routes/admin.js";
+import itemsRouter from "./routes/items.js";
 import { requireAuth, requireRole } from "./lib/middleware.js";
 import { errorHandler, notFound } from "./lib/http.js";
 
@@ -17,6 +18,7 @@ app.use(cors({ origin: config.clientOrigin, credentials: true }));
 
 app.use("/api/auth", authRouter);
 app.use("/api/admin", requireAuth, requireRole("admin"), adminRouter);
+app.use("/api/items", requireAuth, itemsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

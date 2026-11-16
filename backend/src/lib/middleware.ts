@@ -3,7 +3,13 @@ import { createAuthClient, supabaseAdmin } from "./supabase.js";
 import { ACCESS_COOKIE, REFRESH_COOKIE, clearSessionCookies, setSessionCookies } from "./session.js";
 
 export type Role = "user" | "admin";
-export type AuthUser = { id: string; email: string; role: Role };
+export type AuthUser = {
+  id: string;
+  email: string;
+  role: Role;
+  displayName: string | null;
+  username: string | null;
+};
 
 declare global {
   namespace Express {
@@ -13,10 +19,20 @@ declare global {
   }
 }
 
-export async function getRole(userId: string): Promise<Role> {
-  const { data, error } = await supabaseAdmin.from("profiles").select("role").eq("id", userId).maybeSingle();
+export async function getAuthUser(id: string, email: string | undefined): Promise<AuthUser> {
+  const { data, error } = await supabaseAdmin
+    .from("profiles")
+    .select("role, display_name, username")
+    .eq("id", id)
+    .maybeSingle();
   if (error) throw error;
-  return data?.role === "admin" ? "admin" : "user";
+  return {
+    id,
+    email: email ?? "",
+    role: data?.role === "admin" ? "admin" : "user",
+    displayName: data?.display_name ?? null,
+    username: data?.username ?? null,
+  };
 }
 
 async function resolveUser(req: Request, res: Response): Promise<AuthUser | null> {
@@ -25,7 +41,7 @@ async function resolveUser(req: Request, res: Response): Promise<AuthUser | null
     const { data, error } = await supabaseAdmin.auth.getClaims(accessToken);
     if (!error && data) {
       const { sub, email } = data.claims;
-      return { id: sub, email: email ?? "", role: await getRole(sub) };
+      return getAuthUser(sub, email);
     }
   }
 
@@ -36,7 +52,7 @@ async function resolveUser(req: Request, res: Response): Promise<AuthUser | null
   if (error || !data.session || !data.user) return null;
 
   setSessionCookies(res, data.session);
-  return { id: data.user.id, email: data.user.email ?? "", role: await getRole(data.user.id) };
+  return getAuthUser(data.user.id, data.user.email);
 }
 
 export async function requireAuth(req: Request, res: Response, next: NextFunction) {

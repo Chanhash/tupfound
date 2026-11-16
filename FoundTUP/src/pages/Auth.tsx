@@ -30,7 +30,7 @@ export default function Auth() {
   return (
     <div className="min-h-screen flex flex-col justify-center items-center bg-[#F3EEDF]">
       <motion.div
-        className="flex flex-row border-2 rounded-2xl w-[100vh] h-[60vh] justify-between overflow-hidden shadow-[4px_4px_0px_#000000]"
+        className="flex flex-row border-2 rounded-2xl w-[100vh] min-h-[60vh] justify-between overflow-hidden shadow-[4px_4px_0px_#000000]"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -62,7 +62,7 @@ export default function Auth() {
             ))}
           </div>
 
-          <div className="relative w-full flex-1 min-h-0 overflow-hidden">
+          <div className="relative w-full flex-1 overflow-x-clip">
             <motion.div
               className="flex w-[200%] h-full"
               animate={{ x: tab === 'login' ? '0%' : '-50%' }}

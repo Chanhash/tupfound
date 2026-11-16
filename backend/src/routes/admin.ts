@@ -12,7 +12,7 @@ async function countItems(column: string, value: string): Promise<number> {
     .eq(column, value);
   if (error) throw error;
   return count ?? 0;
-}
+};
 
 router.get("/stats", async (_req, res) => {
   const [reported, registered, lost, found, matched, ready, retrieved] = await Promise.all([
@@ -103,7 +103,7 @@ router.get("/items", async (req, res) => {
   res.json({ items: data, total: count ?? 0, page, pageSize });
 });
 
-router.get("/categories", async (_req, res) => {
+router.get("/categories", async (_, res) => {
   const { data, error } = await supabaseAdmin
     .from("items")
     .select("category_id, categories(id, name)");
