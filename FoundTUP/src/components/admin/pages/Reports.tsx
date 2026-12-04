@@ -21,10 +21,6 @@ type AdminReport = {
 };
 
 const LIMIT = 50;
-const TYPE_STYLE: Record<ReportType, { label: string; color: string }> = {
-    lost: { label: "Lost", color: "#F8D9C6" },
-    found: { label: "Found", color: "#DCEFC6" },
-};
 
 function timeAgo(iso: string): string {
     const minutes = Math.floor((Date.now() - new Date(iso).getTime()) / 60_000);
