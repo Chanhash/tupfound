@@ -39,15 +39,16 @@ export default function RetrievalRequests({ requests: providedRequests }: Props)
     const requests = providedRequests ?? loadedRequests;
 
     return (
-        <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col h-full p-6 px-8">
+        <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex h-full min-w-0 flex-col p-4 sm:p-6">
             <div className="flex items-baseline justify-between mb-4">
-                <p className="font-bricolage text-3xl font-extrabold">Retrieval requests</p>
+                <p className="font-bricolage text-2xl font-extrabold sm:text-3xl">Retrieval requests</p>
                 <Link to="/admin/retrievals" className="font-nunito font-extrabold text-[#23261C] underline underline-offset-4 decoration-2">
                     Manage
                 </Link>
             </div>
 
-            <table className="w-full font-nunito text-left">
+            <div className="min-w-0 overflow-x-auto">
+            <table className="w-full min-w-[560px] font-nunito text-left">
                 <thead>
                     <tr className="border-b-2 border-[#23261C] text-sm tracking-widest text-[#5B5A4A]">
                         <th className="py-3 font-extrabold">REQUEST</th>
@@ -105,6 +106,7 @@ export default function RetrievalRequests({ requests: providedRequests }: Props)
                     })}
                 </tbody>
             </table>
+            </div>
         </motion.div>
     );
 }

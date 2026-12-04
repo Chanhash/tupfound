@@ -87,12 +87,12 @@ export function StatCardSkeleton({ delay = 0 }: { delay?: number }) {
 export function JourneySkeleton() {
   return (
     <LoadingRegion label="Loading item journey" className="flex h-full flex-col gap-5 p-6">
-      <div className="flex items-baseline gap-3">
+      <div className="flex flex-wrap items-baseline gap-3">
         <Skeleton className="h-6 w-36" />
         <Skeleton className="h-5 w-48" delay={0.05} />
       </div>
 
-      <div className="grid flex-1 grid-cols-5 gap-4">
+      <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5 xl:gap-4">
         {Array.from({ length: 5 }).map((_, i) => (
           <div
             key={i}

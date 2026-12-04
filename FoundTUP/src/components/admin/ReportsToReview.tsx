@@ -50,11 +50,11 @@ export default function ReportsToReview({ onReviewed }: Props) {
     }
 
     return (
-        <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col h-full p-6 px-8">
-            <div className="flex items-baseline justify-between mb-3">
-                <p className="font-bricolage text-3xl font-extrabold">
+        <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex h-full min-w-0 flex-col p-4 sm:p-6">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                <p className="font-bricolage text-2xl font-extrabold sm:text-3xl">
                     Reports to review
-                    <span className="font-gaegu ml-4 text-[#5B5A4A] text-2xl font-bold">fresh in the nest</span>
+                    <span className="ml-2 font-gaegu text-xl font-bold text-[#5B5A4A] sm:ml-4 sm:text-2xl">fresh in the nest</span>
                 </p>
                 <Link to="/admin/reports" className="font-nunito font-extrabold text-[#23261C] underline underline-offset-4 decoration-2">
                     See all
@@ -81,7 +81,7 @@ export default function ReportsToReview({ onReviewed }: Props) {
                                 initial={{ opacity: 0, y: 6 }}
                                 animate={{ opacity: 1, y: 0, transition: { delay: i * 0.04 } }}
                                 exit={{ opacity: 0, x: 24, transition: { duration: 0.2 } }}
-                                className="flex items-center gap-4 py-4 border-b-2 border-dashed border-[#E2DBC4] last:border-b-0"
+                                className="flex flex-wrap items-center gap-2 border-b-2 border-dashed border-[#E2DBC4] py-4 last:border-b-0 sm:flex-nowrap sm:gap-4"
                             >
                                 <div
                                     className="w-12 h-12 shrink-0 rounded-xl border-2 border-[#23261C] flex items-center justify-center font-bricolage font-extrabold text-lg"
@@ -99,7 +99,7 @@ export default function ReportsToReview({ onReviewed }: Props) {
                                 </div>
 
                                 <span
-                                    className="font-nunito font-extrabold text-sm px-3 py-0.5 rounded-full border-2 border-[#23261C]"
+                                    className="ml-14 rounded-full border-2 border-[#23261C] px-3 py-0.5 font-nunito text-sm font-extrabold sm:ml-0"
                                     style={{ backgroundColor: TINT[r.type] }}
                                 >
                                     {LABEL[r.type]}
@@ -111,7 +111,7 @@ export default function ReportsToReview({ onReviewed }: Props) {
                                     disabled={pending}
                                     aria-label={`Approve ${r.name}`}
                                     title="Approve"
-                                    className="w-12 h-12 shrink-0 rounded-xl border-2 border-[#23261C] bg-[#DCEFC6] flex items-center justify-center transition hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0"
+                                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#23261C] bg-[#DCEFC6] transition hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0 sm:h-12 sm:w-12"
                                 >
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                         <path d="M5 12.5l4.5 4.5L19 7.5" />
@@ -123,7 +123,7 @@ export default function ReportsToReview({ onReviewed }: Props) {
                                     disabled={pending}
                                     aria-label={`Reject ${r.name}`}
                                     title="Reject"
-                                    className="w-12 h-12 shrink-0 rounded-xl border-2 border-[#23261C] bg-[#F8D9C6] flex items-center justify-center transition hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0"
+                                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#23261C] bg-[#F8D9C6] transition hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0 sm:h-12 sm:w-12"
                                 >
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                                         <path d="M6 6l12 12M18 6L6 18" />

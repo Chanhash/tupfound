@@ -3,9 +3,9 @@ import { Outlet } from "react-router";
 
 export default function AdminDashboard() {
     return (
-        <div className="grid grid-cols-[275px_1fr] min-h-screen bg-[#F3EEDF]">
+        <div className="grid min-h-screen grid-cols-1 bg-[#F3EEDF] xl:grid-cols-[275px_minmax(0,1fr)]">
             <AdminSidebar />
-            <main>
+            <main className="min-w-0">
                 <Outlet />
             </main>
         </div>

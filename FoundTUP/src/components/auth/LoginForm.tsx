@@ -30,8 +30,8 @@ export default function LoginForm({ onSuccess }: { onSuccess: (user: User) => vo
     }
 
     return (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-4" noValidate>
-            <p className="text-4xl font-bricolage font-extrabold">Welcome back!</p>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-2 sm:p-4" noValidate>
+            <p className="text-3xl font-bricolage font-extrabold sm:text-4xl">Welcome back!</p>
             <p className="font-extralight font-nunito mb-4">Log in to check on your lost and found items.</p>
 
             <Field

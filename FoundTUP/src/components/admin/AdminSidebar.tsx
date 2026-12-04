@@ -50,7 +50,7 @@ const NAV_ITEMS: NavItem[] = [
     },
 ];
 
-const BASE = "w-full text-left text-lg font-nunito font-bold inline-flex items-center gap-3 border-2 rounded-xl p-2";
+const BASE = "inline-flex items-center gap-2 rounded-xl border-2 text-left font-nunito font-bold";
 const ACTIVE = "border-[#23261C] bg-[#DCEFC6] text-[#23261C] shadow-[4px_4px_0px_#000000]";
 const INACTIVE = "border-transparent text-[#5B5A4A]";
 
@@ -85,16 +85,22 @@ export default function AdminSidebar() {
     }, [location.pathname]);
 
     return (
-        <nav className="min-h-screen bg-[#FFFDF6] border-r-2 border-[#23261C] flex flex-col p-5 gap-8">
-            <div className="flex flex-row justify-center items-center gap-3">
-                <DinoMascot className="h-15" />
-                <p className="self-center font-bricolage font-extrabold text-4xl mb-2 mt-5">findly</p>
+        <nav className="flex min-w-0 flex-col gap-3 border-b-2 border-[#23261C] bg-[#FFFDF6] p-3 xl:min-h-screen xl:gap-8 xl:border-b-0 xl:border-r-2 xl:p-5">
+            <div className="flex items-center justify-between xl:justify-center xl:gap-3">
+                <div className="flex items-center gap-2 xl:gap-3">
+                    <DinoMascot className="h-10 w-auto xl:h-15" />
+                    <p className="font-bricolage text-3xl font-extrabold xl:mb-2 xl:mt-5 xl:text-4xl">findly</p>
+                </div>
+                <button type="button" onClick={logout} className={`${BASE} border-transparent px-3 py-2 text-sm text-[#5B5A4A] xl:hidden`}>
+                    Log out
+                </button>
             </div>
 
-            {NAV_ITEMS.map(({ label, iconPaths, route }) => {
+            <div className="flex min-w-0 gap-2 overflow-x-auto pb-1 xl:flex-col xl:overflow-visible xl:pb-0">
+              {NAV_ITEMS.map(({ label, iconPaths, route }) => {
                 const content = (
                     <>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg className="h-5 w-5 shrink-0 xl:h-6 xl:w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             {iconPaths.map((d) => <path key={d} d={d} />)}
                         </svg>
                         {label}
@@ -120,7 +126,7 @@ export default function AdminSidebar() {
 
                 if (!route) {
                     return (
-                        <span key={label} className={`${BASE} ${INACTIVE} opacity-50 cursor-not-allowed`}>
+                        <span key={label} className={`${BASE} w-auto shrink-0 cursor-not-allowed whitespace-nowrap px-3 py-2 text-sm ${INACTIVE} opacity-50 xl:w-full xl:whitespace-normal xl:p-2 xl:text-lg`}>
                             {content}
                         </span>
                     );
@@ -130,7 +136,7 @@ export default function AdminSidebar() {
                     <NavLink
                         key={label}
                         to={route}
-                        className={({ isActive }) => `${BASE} transition-all duration-200 ease-out ${isActive ? ACTIVE : `${INACTIVE} hover:bg-[#F3EEDF] hover:text-[#23261C]`}`}
+                        className={({ isActive }) => `${BASE} w-auto shrink-0 whitespace-nowrap px-3 py-2 text-sm transition-all duration-200 ease-out xl:w-full xl:whitespace-normal xl:p-2 xl:text-lg ${isActive ? ACTIVE : `${INACTIVE} hover:bg-[#F3EEDF] hover:text-[#23261C]`}`}
                     >
                         {({ isActive }) => (
                             <motion.span
@@ -139,16 +145,17 @@ export default function AdminSidebar() {
                                 animate={{ opacity: 1, scale: 1, y: 0 }}
                                 whileTap={reduceMotion ? undefined : { scale: 0.97 }}
                                 transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 440, damping: 28 }}
-                                className="flex w-full items-center gap-3"
+                                className="flex items-center gap-2 xl:w-full xl:gap-3"
                             >
                                 {content}
                             </motion.span>
                         )}
                     </NavLink>
                 );
-            })}
+              })}
+            </div>
 
-            <button type="button" onClick={logout} className={`${BASE} ${INACTIVE} mt-auto`}>
+            <button type="button" onClick={logout} className={`${BASE} ${INACTIVE} mt-auto hidden w-full p-2 text-lg xl:inline-flex`}>
                 Log out
             </button>
         </nav>

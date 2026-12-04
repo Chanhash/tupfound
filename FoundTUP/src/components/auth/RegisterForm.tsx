@@ -42,7 +42,7 @@ export default function RegisterForm({ onSuccess }: { onSuccess: (user: User) =>
     if (checkEmail) {
         return (
             <div className="flex flex-col gap-2 p-1">
-                <p className="text-4xl font-bricolage font-extrabold">Check your inbox!</p>
+                <p className="text-3xl font-bricolage font-extrabold sm:text-4xl">Check your inbox!</p>
                 <p className="font-nunito">
                     We sent a confirmation link to <span className="font-bold">{email}</span>. Confirm it, then log in.
                 </p>
@@ -51,11 +51,11 @@ export default function RegisterForm({ onSuccess }: { onSuccess: (user: User) =>
     }
 
     return (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-4" noValidate>
-            <p className="text-4xl font-bricolage font-extrabold">Join the hunt!</p>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-2 sm:p-4" noValidate>
+            <p className="text-3xl font-bricolage font-extrabold sm:text-4xl">Join the hunt!</p>
             <p className="font-extralight font-nunito mb-4">Create an account to report and claim items.</p>
 
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <Field
                     label="Display name"
                     type="text"

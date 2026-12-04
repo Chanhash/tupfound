@@ -28,26 +28,26 @@ export default function Auth() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-center items-center bg-[#F3EEDF]">
+    <div className="flex min-h-screen items-center justify-center bg-[#F3EEDF] px-4 py-6 sm:px-6">
       <motion.div
-        className="flex flex-row border-2 rounded-2xl w-[100vh] min-h-[60vh] justify-between overflow-hidden shadow-[4px_4px_0px_#000000]"
+        className="flex w-full max-w-5xl flex-col justify-between overflow-hidden rounded-2xl border-2 shadow-[4px_4px_0px_#000000] md:min-h-[60vh] md:flex-row"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
       >
-        <div className='w-[50%] p-10 border-r-2 bg-[#DCEFC6] flex flex-col'>
-          <p className="font-bricolage font-extrabold text-4xl">findly</p>
-          <p className="font-gaegu text-extrabold text-2xl w-70 -rotate-2">lost something? our dino has a great nose.</p>
-          <div className='mt-5'>
+        <div className="flex w-full flex-col border-b-2 bg-[#DCEFC6] p-6 sm:p-8 md:w-1/2 md:border-b-0 md:border-r-2 md:p-10">
+          <p className="font-bricolage text-3xl font-extrabold sm:text-4xl">findly</p>
+          <p className="w-full -rotate-2 font-gaegu text-2xl font-extrabold sm:max-w-70">lost something? our dino has a great nose.</p>
+          <div className="mt-3 hidden md:mt-5 md:block">
             <Footprint className="h-6 w-6 text-dino-ink rotate-150 -translate-x-5 text-[#5B5A4A]/50" />
             <Footprint className="h-6 w-6 text-dino-ink rotate-150 text-[#5B5A4A]/50" />
             <Footprint className="h-6 w-6 text-dino-ink rotate-150 translate-y-10 -translate-x-6 text-[#5B5A4A]/50" />
           </div>
-          <DinoSniffScene className='mt-auto' />
+          <DinoSniffScene className="mt-3 h-28 w-full md:mt-auto md:h-auto" />
         </div>
 
-        <div className="flex flex-col gap-4 bg-[#FFFDF6] w-[50%] p-10">
-          <div className="bg-[#FFF6DC] flex flex-row justify-center border-2 rounded-xl gap-2 w-fit h-fit p-1 font-bold text-sm font-nunito">
+        <div className="flex w-full min-w-0 flex-col gap-4 bg-[#FFFDF6] p-5 sm:p-8 md:w-1/2 md:p-10">
+          <div className="flex h-fit w-fit flex-row justify-center gap-2 rounded-xl border-2 bg-[#FFF6DC] p-1 font-nunito text-sm font-bold">
             {TABS.map(({ id, label }) => (
               <button key={id} type="button" className="relative px-5 py-2 rounded-lg" onClick={() => setTab(id)}>
                 {tab === id && (
@@ -78,7 +78,7 @@ export default function Auth() {
             </motion.div>
           </div>
 
-          <div className="font-light text-md self-center">
+          <div className="self-center text-center text-md font-light">
             {tab === 'login' ? (
               <p>Don't have an account? <button type="button" onClick={() => setTab('register')} className="text-[#5E9440] hover:underline">Register</button></p>
             ) : (

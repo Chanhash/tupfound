@@ -25,7 +25,7 @@ function bucket(items: WeeklyItem[]): DayCount[] {
     return days;
 }
 
-const PLOT_H = 360;
+const PLOT_H = 260;
 const Y_AXIS_W = 32;
 
 function niceTicks(max: number, count = 4): number[] {
@@ -47,7 +47,7 @@ function Bar({ value, top, color, delay }: { value: number; top: number; color: 
             initial={{ height: 0 }}
             animate={{ height: h }}
             transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-            className="w-4 rounded-t-full border-2 border-b-0 border-[#23261C]"
+            className="w-3 rounded-t-full border-2 border-b-0 border-[#23261C] sm:w-4"
             style={{ backgroundColor: color }}
         />
     );
@@ -71,16 +71,16 @@ export default function WeeklyChart() {
     const top = ticks[ticks.length - 1];
 
     return (
-        <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col h-full p-6 px-8">
+        <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex h-full min-w-0 flex-col p-4 sm:p-6">
             <div className="flex items-center justify-between">
-                <p className="font-bricolage text-3xl font-extrabold">This week</p>
-                <div className="flex gap-4 font-nunito font-bold text-sm text-[#5B5A4A]">
-                    <span className="flex items-center gap-2">
-                        <span className="w-4 h-4 rounded-md border-2 border-[#23261C]" style={{ backgroundColor: LOST }} />
+                <p className="font-bricolage text-2xl font-extrabold sm:text-3xl">This week</p>
+                <div className="flex gap-2 font-nunito text-xs font-bold text-[#5B5A4A] sm:gap-4 sm:text-sm">
+                    <span className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="h-3 w-3 rounded-md border-2 border-[#23261C] sm:h-4 sm:w-4" style={{ backgroundColor: LOST }} />
                         Lost
                     </span>
-                    <span className="flex items-center gap-2">
-                        <span className="w-4 h-4 rounded-md border-2 border-[#23261C]" style={{ backgroundColor: FOUND }} />
+                    <span className="flex items-center gap-1.5 sm:gap-2">
+                        <span className="h-3 w-3 rounded-md border-2 border-[#23261C] sm:h-4 sm:w-4" style={{ backgroundColor: FOUND }} />
                         Found
                     </span>
                 </div>
@@ -89,7 +89,7 @@ export default function WeeklyChart() {
             {error ? (
                 <p className="font-nunito text-sm text-red-800 mt-4">Couldn't load this week: {error}</p>
             ) : (
-                <div className="mt-8">
+                <div className="mt-5 min-w-0 sm:mt-8">
                     <div className="flex">
                         <div className="relative font-nunito font-bold text-xs text-[#5B5A4A]" style={{ width: Y_AXIS_W, height: PLOT_H }}>
                             {ticks.map((t) => (
@@ -113,7 +113,7 @@ export default function WeeklyChart() {
                             ))}
                             <div className="relative flex h-full items-end justify-around">
                                 {DAYS.map((day, i) => (
-                                    <div key={day} className="flex items-end gap-1.5">
+                                    <div key={day} className="flex items-end gap-1 sm:gap-1.5">
                                         {days ? (
                                             <>
                                                 <Bar value={days[i].lost} top={top} color={LOST} delay={i * 0.05} />
@@ -121,8 +121,8 @@ export default function WeeklyChart() {
                                             </>
                                         ) : (
                                             <>
-                                                <div className="w-4 h-24 rounded-t-full bg-[#E2DBC4] animate-pulse" />
-                                                <div className="w-4 h-40 rounded-t-full bg-[#E2DBC4] animate-pulse" />
+                                                <div className="h-24 w-3 animate-pulse rounded-t-full bg-[#E2DBC4] sm:w-4" />
+                                                <div className="h-40 w-3 animate-pulse rounded-t-full bg-[#E2DBC4] sm:w-4" />
                                             </>
                                         )}
                                     </div>
