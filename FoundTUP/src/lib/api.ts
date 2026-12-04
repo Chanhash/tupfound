@@ -1,4 +1,4 @@
-const BASE_URL: string = import.meta.env.VITE_API_URL ?? "/api";
+const BASE_URL: string = import.meta.env.PROD ? "/api" : import.meta.env.VITE_API_URL ?? "/api";
 
 export class ApiError extends Error {
   status: number;

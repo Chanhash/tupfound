@@ -39,21 +39,12 @@ export default function Dashboard() {
                 <p className="text-3xl font-extrabold sm:text-4xl xl:text-5xl">Admin dashboard</p>
                 {error && <p className="font-nunito text-sm text-red-800 mt-2">Couldn't load dashboard data: {error}</p>}
             </div>
-            <div className="col-span-full flex min-w-0 flex-wrap items-center gap-3">
+            <div className="col-span-full flex min-w-0 flex-wrap items-center gap-3 mb-5">
                 <input
                     type="text"
                     placeholder="Dig up an item, ID or owner..."
-                    className="min-w-0 basis-full rounded-xl border-2 border-[#23261C] bg-[#FFFDF6] px-4 py-3 sm:flex-1"></input>
-                <button type="button" aria-label="Notifications" className="relative rounded-xl border-2 border-[#23261C] bg-[#FFFDF6] p-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                        fill="currentColor" viewBox="0 0 24 24" >
-                        <path d="M19 12.59V10c0-3.22-2.18-5.93-5.14-6.74C13.57 2.52 12.85 2 12 2s-1.56.52-1.86 1.26C7.18 4.08 5 6.790 5 10v2.59L3.29 14.3a1 1 0 0 0-.29.71v2c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-2c0-.27-.11-.52-.29-.71zM19 16H5v-.59l1.71-1.71a1 1 0 0 0 .29-.71v-3c0-2.76 2.240-5 5-5s5 2.24 5 5v3c0 .27.11.52.29.71L19 15.41zM14.82 20H9.18c.41 1.17 1.51 2 2.82 2s2.41-.83 2.82-2" />
-                    </svg>
-                    <div className="absolute -top-2 -right-2 rounded-full w-6 h-6 bg-[#D9774A] border-2" />
-                </button>
-                <button type="button" className="min-h-12 flex-1 rounded-xl border-2 border-[#23261C] bg-[#6FA34B] px-4 font-nunito font-bold shadow-[4px_4px_0px_#000000] sm:flex-none sm:px-8">
-                    <span className="text-[#FFFDF6]">+ New item</span>
-                </button>
+                    className="min-w-0 basis-full rounded-xl border-2 border-[#23261C] bg-[#FFFDF6] px-4 py-3 sm:flex-1">
+                </input>
             </div>
 
             {/* Lost Items */}

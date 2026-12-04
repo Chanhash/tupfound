@@ -8,7 +8,7 @@ export const REFRESH_COOKIE = "sb-refresh";
 const base: CookieOptions = {
   httpOnly: true,
   secure: config.isProduction,
-  sameSite: config.isProduction ? "none" : "lax",
+  sameSite: "lax",
   path: "/",
 };
 
