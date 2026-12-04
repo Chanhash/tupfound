@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { api } from "../../lib/api";
 import type { RetrievalRequest, RetrievalStatus } from "../../types";
 
 const STATUS: Record<RetrievalStatus, { label: string; bg: string }> = {
@@ -10,21 +12,32 @@ const STATUS: Record<RetrievalStatus, { label: string; bg: string }> = {
     rejected:  { label: "Rejected",         bg: "#F8D9C6" },
 };
 
-// TODO: replace with api<{ requests: RetrievalRequest[] }>("/admin/retrievals") once the backend exists.
-const SAMPLE: RetrievalRequest[] = [
-    { id: 1042, item: "Blue Hydro Flask",           claimant: "M. Santos",    created_at: "2026-11-13T09:00:00+08:00", status: "pending" },
-    { id: 1041, item: "Black leather wallet",       claimant: "J. Reyes",     created_at: "2026-11-12T14:00:00+08:00", status: "verifying" },
-    { id: 1039, item: "TI-84 calculator",           claimant: "A. Cruz",      created_at: "2026-11-12T10:00:00+08:00", status: "ready" },
-    { id: 1036, item: "House keys (cat keychain)",  claimant: "K. Lim",       created_at: "2026-11-11T11:00:00+08:00", status: "retrieved" },
-    { id: 1033, item: "Grey hoodie",                claimant: "P. Dela Cruz", created_at: "2026-11-10T16:00:00+08:00", status: "rejected" },
-];
-
 const fmtDate = (iso: string) =>
     new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
 type Props = { requests?: RetrievalRequest[] };
 
-export default function RetrievalRequests({ requests = SAMPLE }: Props) {
+export default function RetrievalRequests({ requests: providedRequests }: Props) {
+    const [loadedRequests, setLoadedRequests] = useState<RetrievalRequest[] | null>(null);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (providedRequests !== undefined) return;
+        let cancelled = false;
+        api<{ requests: RetrievalRequest[] }>("/admin/retrievals?limit=5")
+            .then(({ requests: result }) => {
+                if (cancelled) return;
+                setLoadedRequests(result);
+                setError(null);
+            })
+            .catch((e: Error) => {
+                if (!cancelled) setError(e.message);
+            });
+        return () => { cancelled = true; };
+    }, [providedRequests]);
+
+    const requests = providedRequests ?? loadedRequests;
+
     return (
         <motion.div initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col h-full p-6 px-8">
             <div className="flex items-baseline justify-between mb-4">
@@ -45,7 +58,28 @@ export default function RetrievalRequests({ requests = SAMPLE }: Props) {
                     </tr>
                 </thead>
                 <tbody>
-                    {requests.map((r, i) => {
+                    {error && (
+                        <tr>
+                            <td colSpan={5} role="alert" className="py-5 text-center text-sm text-red-800">
+                                Couldn't load retrieval requests: {error}
+                            </td>
+                        </tr>
+                    )}
+                    {requests === null && !error && Array.from({ length: 3 }, (_, i) => (
+                        <tr key={i} className="border-b-2 border-dashed border-[#E2DBC4]">
+                            <td colSpan={5} className="py-4">
+                                <div className="h-4 animate-pulse rounded bg-[#F3EEDF]" />
+                            </td>
+                        </tr>
+                    ))}
+                    {requests?.length === 0 && !error && (
+                        <tr>
+                            <td colSpan={5} className="py-8 text-center text-sm text-[#5B5A4A]">
+                                No retrieval requests yet.
+                            </td>
+                        </tr>
+                    )}
+                    {requests?.map((r, i) => {
                         const s = STATUS[r.status];
                         return (
                             <motion.tr

@@ -109,6 +109,23 @@ router.post("/found/:id/claim", async (req, res) => {
   if (error?.code === "23505") throw new HttpError(409, "You already requested this item.");
   if (error) throw error;
 
+  const { data: matchedItem, error: matchError } = await supabaseAdmin
+    .from("items")
+    .update({ stage: "matched", updated_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("stage", BROWSABLE_STAGE)
+    .select("id")
+    .maybeSingle();
+  if (matchError || !matchedItem) {
+    const { error: cleanupError } = await supabaseAdmin
+      .from("retrieval_requests")
+      .delete()
+      .eq("id", data.id);
+    if (cleanupError) throw cleanupError;
+    if (matchError) throw matchError;
+    throw new HttpError(409, "That item has already been requested.");
+  }
+
   res.status(201).json({ request: data });
 });
 

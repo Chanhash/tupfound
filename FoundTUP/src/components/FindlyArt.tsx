@@ -306,3 +306,19 @@ export function Ferns(props: SvgProps) {
     </svg>
   );
 }
+
+export function ElectronicsIcon(props: SvgProps) {
+  return (
+    <svg {...props} data-dc-tpl="70" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23261C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path data-dc-tpl="71" d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zM11 18h2"></path>
+    </svg>
+  );
+}
+
+export function BagsWalletsIcon(props: SvgProps) {
+  return (
+    <svg {...props} data-dc-tpl="70" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#23261C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path data-dc-tpl="71" d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 016 0v2"></path>
+    </svg>
+  )
+}

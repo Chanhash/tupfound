@@ -22,7 +22,8 @@ export type AdminStats = {
     found: number, 
     matched: number, 
     ready: number, 
-    retrieved: number
+    retrieved: number,
+    claimed: number
 };
 
 export type WeeklyItem = { created_at: string; type: "lost" | "found" };
