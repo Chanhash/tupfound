@@ -37,7 +37,7 @@ export default function Auth() {
       >
         <div className="flex w-full flex-col border-b-2 bg-[#DCEFC6] p-6 sm:p-8 md:w-1/2 md:border-b-0 md:border-r-2 md:p-10">
           <p className="font-bricolage text-3xl font-extrabold sm:text-4xl">findly</p>
-          <p className="w-full -rotate-2 font-gaegu text-2xl font-extrabold sm:max-w-70">lost something? our dino has a great nose.</p>
+          <p className="w-full -rotate-2 font-gaegu text-2xl font-extrabold sm:max-w-70">lost something? our dino has an awesome nose.</p>
           <div className="mt-3 hidden md:mt-5 md:block">
             <Footprint className="h-6 w-6 text-dino-ink rotate-150 -translate-x-5 text-[#5B5A4A]/50" />
             <Footprint className="h-6 w-6 text-dino-ink rotate-150 text-[#5B5A4A]/50" />
